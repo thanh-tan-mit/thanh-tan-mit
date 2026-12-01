@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=1000&color=E3B341&center=true&vCenter=true&width=600&lines=Hi%2C+I%27m+T%C3%A2n.+Backend+engineer+from+Vietnam.;I+write+Go+for+trading+systems.;The+numbers+have+to+add+up.;After+work%2C+C%2B%2B+problems+and+a+blog." alt="Hi, I'm Tân. Backend engineer from Vietnam. I write Go for trading systems.">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=1000&color=E3B341&center=true&vCenter=true&width=600&lines=Hi%2C+I%27m+T%C3%A2n.+Backend+engineer+from+Vietnam.;I+write+Go+for+trading+systems.;The+numbers+have+to+add+up.;After+work%2C+C%2B%2B+problems+and+a+blog." alt="Hi, I'm Tân. Full-stack engineer from Vietnam. I write Go, ReactJS, Koltin to solve user's problems.">
 </p>
 
 <p align="center">
