@@ -18,10 +18,11 @@ import os
 import re
 import subprocess
 import urllib.request
+from urllib.parse import quote, unquote
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,8 @@ README = ROOT / "README.md"
 ASSETS = ROOT / "assets"
 LOGIN = "thanh-tan-mit"
 FEED_URL = "https://thanhtanmit.com/feed.xml"
+EN_BLOG_URL = "https://thanhtanmit.com/en/blog"
+VI_LETTERS = re.compile(r"[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]", re.I)
 ICT = timezone(timedelta(hours=7))
 WEEKS = 12
 LATEST_POSTS = 5
@@ -47,7 +50,8 @@ THEMES = {
 }
 
 PROFILE_LINES = [
-    ("role", "backend engineer, mostly Go"),
+    ("role", "full-stack engineer"),
+    ("stack", "Go, ReactJS, Kotlin"),
     ("domain", "fintech, trading systems"),
     ("cares", "idempotency, reconciliation"),
     ("lately", "C++ problems, writing"),
@@ -65,15 +69,38 @@ def fetch(url):
         return response.read()
 
 
+def map_english_titles():
+    """slug -> English title, read from the /en/blog listing. Empty if the page changes or fails."""
+    try:
+        page = fetch(EN_BLOG_URL).decode("utf-8")
+    except OSError as err:
+        print(f"warning: cannot read {EN_BLOG_URL}: {err}")
+        return {}
+    titles = {}
+    for match in re.finditer(r'<a[^>]+href="/en/blog/([^"#?]+)"[^>]*>(.*?)</a>', page, re.S):
+        title = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", match.group(2)))).strip()
+        slug = unquote(match.group(1))
+        if title and slug not in titles:
+            titles[slug] = title
+    return titles
+
+
 def list_posts():
+    english = map_english_titles()
     root = ET.fromstring(fetch(FEED_URL))
     posts = []
     for item in root.iter("item"):
         published = parsedate_to_datetime(item.findtext("pubDate")).astimezone(ICT).date()
+        link = (item.findtext("link") or "").strip()
+        slug = unquote(link.rsplit("/blog/", 1)[-1])
+        en_title = english.get(slug, "")
+        has_english = bool(en_title) and not VI_LETTERS.search(en_title)
         posts.append({
             "title": (item.findtext("title") or "").strip(),
-            "link": (item.findtext("link") or "").strip(),
+            "link": link,
             "date": published,
+            "en_title": en_title if has_english else "",
+            "en_link": f"{EN_BLOG_URL}/{quote(slug)}" if has_english else "",
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
@@ -147,7 +174,7 @@ def draw_card(theme_name, rows, today):
         f'<text x="28" y="106" font-size="13" fill="{t["accent"]}">Huỳnh Thanh Tân · Vietnam</text>',
     ]
     for i, (key, value) in enumerate(PROFILE_LINES):
-        y = 140 + i * 22
+        y = 136 + i * 22
         out.append(f'<text x="28" y="{y}" font-size="13" fill="{t["muted"]}">{key}</text>')
         out.append(f'<text x="100" y="{y}" font-size="13" fill="{t["text"]}">{escape(value)}</text>')
     # right: watchlist
@@ -180,11 +207,149 @@ def draw_card(theme_name, rows, today):
     return "\n".join(out)
 
 
+def query_graphql(query, variables):
+    token = os.environ.get("GITHUB_TOKEN")
+    body = json.dumps({"query": query, "variables": variables}).encode()
+    request = urllib.request.Request(
+        "https://api.github.com/graphql", data=body,
+        headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-card-builder"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read())
+    if payload.get("errors"):
+        raise RuntimeError(payload["errors"])
+    return payload["data"]
+
+
+STATS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    createdAt
+    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, first: 100) { nodes { stargazerCount } }
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestContributions
+      contributionCalendar { totalContributions }
+    }
+  }
+}"""
+
+CALENDAR_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+}"""
+
+
+def collect_github_stats(today):
+    user = query_graphql(STATS_QUERY, {"login": LOGIN})["user"]
+    created = date.fromisoformat(user["createdAt"][:10])
+    days = {}
+    for year in range(created.year, today.year + 1):
+        calendar = query_graphql(CALENDAR_QUERY, {
+            "login": LOGIN, "from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z",
+        })["user"]["contributionsCollection"]["contributionCalendar"]
+        for week in calendar["weeks"]:
+            for day in week["contributionDays"]:
+                days[date.fromisoformat(day["date"])] = day["contributionCount"]
+    collection = user["contributionsCollection"]
+    stats = {
+        "stars": sum(repo["stargazerCount"] for repo in user["repositories"]["nodes"]),
+        "contributions_1y": collection["contributionCalendar"]["totalContributions"],
+        "commits_1y": collection["totalCommitContributions"],
+        "prs_1y": collection["totalPullRequestContributions"],
+        "total": sum(days.values()),
+        "since": created,
+    }
+    stats.update(compute_streaks(days, today))
+    return stats
+
+
+def compute_streaks(days, today):
+    """Current streak may end yesterday, so a day without commits yet doesn't reset it."""
+    longest, longest_range, run, run_start = 0, None, 0, None
+    for day in sorted(d for d in days if d <= today):
+        if days[day] > 0:
+            run_start = day if run == 0 else run_start
+            run += 1
+            if run > longest:
+                longest, longest_range = run, (run_start, day)
+        else:
+            run = 0
+    current, cursor = 0, today if days.get(today, 0) > 0 else today - timedelta(days=1)
+    current_end = cursor
+    while days.get(cursor, 0) > 0:
+        current += 1
+        cursor -= timedelta(days=1)
+    current_range = (cursor + timedelta(days=1), current_end) if current else None
+    return {"current": current, "current_range": current_range,
+            "longest": longest, "longest_range": longest_range}
+
+
+def format_range(day_range):
+    if not day_range:
+        return "no streak yet"
+    start, end = day_range
+    return start.strftime("%b %d") if start == end else f"{start.strftime('%b %d')} - {end.strftime('%b %d')}"
+
+
+def draw_stats(theme_name, stats):
+    t = THEMES[theme_name]
+    width, height = 860, 230
+    mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="GitHub stats and contribution streak">',
+        f'<style>text{{font-family:{mono};}}</style>',
+        f'<rect x="0.5" y="0.5" width="424" height="{height - 1}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}"/>',
+        f'<rect x="435.5" y="0.5" width="424" height="{height - 1}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}"/>',
+        f'<text x="28" y="38" font-size="12" font-weight="700" letter-spacing="3" fill="{t["accent"]}">GITHUB</text>',
+        f'<rect x="28" y="48" width="40" height="2" fill="{t["accent"]}"/>',
+    ]
+    cells = [
+        (stats["stars"], "STARS EARNED"), (stats["contributions_1y"], "CONTRIBUTIONS · 1Y"),
+        (stats["commits_1y"], "COMMITS · 1Y"), (stats["prs_1y"], "PULL REQUESTS · 1Y"),
+    ]
+    for i, (value, label) in enumerate(cells):
+        x, y = 28 + (i % 2) * 200, 108 + (i // 2) * 84
+        out.append(f'<text x="{x}" y="{y}" font-size="34" font-weight="700" fill="{t["text"]}">{value:,}</text>')
+        out.append(f'<text x="{x}" y="{y + 22}" font-size="11" letter-spacing="2" fill="{t["muted"]}">{label}</text>')
+    # streak panel: total | current (ring) | longest
+    since = f'{stats["since"].strftime("%b %d, %Y")} - now'
+    columns = [
+        (508, stats["total"], "Total contributions", since),
+        (790, stats["longest"], "Longest streak", format_range(stats["longest_range"])),
+    ]
+    for x, value, label, sub in columns:
+        out.append(f'<text x="{x}" y="112" font-size="30" font-weight="700" fill="{t["text"]}" text-anchor="middle">{value:,}</text>')
+        out.append(f'<text x="{x}" y="146" font-size="11" fill="{t["text"]}" text-anchor="middle">{label}</text>')
+        out.append(f'<text x="{x}" y="168" font-size="11" fill="{t["muted"]}" text-anchor="middle">{escape(sub)}</text>')
+    for x in (578, 718):
+        out.append(f'<line x1="{x}" y1="40" x2="{x}" y2="190" stroke="{t["line"]}"/>')
+    out.append(f'<circle cx="648" cy="96" r="44" fill="none" stroke="{t["accent"]}" stroke-width="5"/>')
+    out.append(f'<circle cx="648" cy="52" r="7" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="3"/>')
+    out.append(f'<text x="648" y="108" font-size="32" font-weight="700" fill="{t["text"]}" text-anchor="middle">{stats["current"]}</text>')
+    out.append(f'<text x="648" y="168" font-size="12" font-weight="700" fill="{t["accent"]}" text-anchor="middle">Current streak</text>')
+    out.append(f'<text x="648" y="190" font-size="11" fill="{t["muted"]}" text-anchor="middle">{escape(format_range(stats["current_range"]))}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def render_posts(posts):
+    """Latest posts that have an English version. Fall back to Vietnamese ones if there are too few."""
+    picked = [p for p in posts if p["en_title"]][:LATEST_POSTS]
+    picked += [p for p in posts if not p["en_title"]][: LATEST_POSTS - len(picked)]
+    picked.sort(key=lambda p: p["date"], reverse=True)
     lines = []
-    for post in posts[:LATEST_POSTS]:
-        title = post["title"].replace("|", "-").replace("[", "(").replace("]", ")")
-        lines.append(f"- [{title}]({post['link']}) <sub>{post['date'].strftime('%d %b %Y')}</sub>")
+    for post in picked:
+        title = post["en_title"] or post["title"]
+        title = title.replace("|", "-").replace("[", "(").replace("]", ")")
+        link = post["en_link"] or post["link"]
+        note = "" if post["en_title"] else " (Vietnamese)"
+        lines.append(f"- [{title}]({link}) <sub>{post['date'].strftime('%d %b %Y')}{note}</sub>")
     return "\n".join(lines)
 
 
@@ -220,6 +385,15 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"card-{theme}.svg").write_text(draw_card(theme, rows, today), encoding="utf-8")
+
+    if os.environ.get("GITHUB_TOKEN"):
+        stats = collect_github_stats(today)
+        for theme in THEMES:
+            (ASSETS / f"stats-{theme}.svg").write_text(draw_stats(theme, stats), encoding="utf-8")
+        print(f"contributions_1y={stats['contributions_1y']} total={stats['total']} "
+              f"current={stats['current']} longest={stats['longest']}")
+    else:
+        print("GITHUB_TOKEN not set, keeping the old stats card")
 
     text = README.read_text(encoding="utf-8")
     text = replace_block(text, "posts", render_posts(posts))

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="230" viewBox="0 0 860 230" role="img" aria-label="GitHub stats and contribution streak">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}</style>
+<rect x="0.5" y="0.5" width="424" height="229" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="435.5" y="0.5" width="424" height="229" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="28" y="38" font-size="12" font-weight="700" letter-spacing="3" fill="#9a6700">GITHUB</text>
+<rect x="28" y="48" width="40" height="2" fill="#9a6700"/>
+<text x="28" y="108" font-size="34" font-weight="700" fill="#1f2328">0</text>
+<text x="28" y="130" font-size="11" letter-spacing="2" fill="#59636e">STARS EARNED</text>
+<text x="228" y="108" font-size="34" font-weight="700" fill="#1f2328">10</text>
+<text x="228" y="130" font-size="11" letter-spacing="2" fill="#59636e">CONTRIBUTIONS · 1Y</text>
+<text x="28" y="192" font-size="34" font-weight="700" fill="#1f2328">7</text>
+<text x="28" y="214" font-size="11" letter-spacing="2" fill="#59636e">COMMITS · 1Y</text>
+<text x="228" y="192" font-size="34" font-weight="700" fill="#1f2328">0</text>
+<text x="228" y="214" font-size="11" letter-spacing="2" fill="#59636e">PULL REQUESTS · 1Y</text>
+<text x="508" y="112" font-size="30" font-weight="700" fill="#1f2328" text-anchor="middle">10</text>
+<text x="508" y="146" font-size="11" fill="#1f2328" text-anchor="middle">Total contributions</text>
+<text x="508" y="168" font-size="11" fill="#59636e" text-anchor="middle">Jun 13, 2026 - now</text>
+<text x="790" y="112" font-size="30" font-weight="700" fill="#1f2328" text-anchor="middle">1</text>
+<text x="790" y="146" font-size="11" fill="#1f2328" text-anchor="middle">Longest streak</text>
+<text x="790" y="168" font-size="11" fill="#59636e" text-anchor="middle">Jun 13</text>
+<line x1="578" y1="40" x2="578" y2="190" stroke="#d0d7de"/>
+<line x1="718" y1="40" x2="718" y2="190" stroke="#d0d7de"/>
+<circle cx="648" cy="96" r="44" fill="none" stroke="#9a6700" stroke-width="5"/>
+<circle cx="648" cy="52" r="7" fill="#ffffff" stroke="#9a6700" stroke-width="3"/>
+<text x="648" y="108" font-size="32" font-weight="700" fill="#1f2328" text-anchor="middle">1</text>
+<text x="648" y="168" font-size="12" font-weight="700" fill="#9a6700" text-anchor="middle">Current streak</text>
+<text x="648" y="190" font-size="11" fill="#59636e" text-anchor="middle">Dec 01</text>
+</svg>

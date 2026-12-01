@@ -7,16 +7,18 @@
 <line x1="0" y1="44" x2="860" y2="44" stroke="#30363d"/>
 <text x="28" y="84" font-size="24" font-weight="700" fill="#e6edf3">Tan Huynh</text>
 <text x="28" y="106" font-size="13" fill="#e3b341">Huỳnh Thanh Tân · Vietnam</text>
-<text x="28" y="140" font-size="13" fill="#8b949e">role</text>
-<text x="100" y="140" font-size="13" fill="#e6edf3">backend engineer, mostly Go</text>
-<text x="28" y="162" font-size="13" fill="#8b949e">domain</text>
-<text x="100" y="162" font-size="13" fill="#e6edf3">fintech, trading systems</text>
-<text x="28" y="184" font-size="13" fill="#8b949e">cares</text>
-<text x="100" y="184" font-size="13" fill="#e6edf3">idempotency, reconciliation</text>
-<text x="28" y="206" font-size="13" fill="#8b949e">lately</text>
-<text x="100" y="206" font-size="13" fill="#e6edf3">C++ problems, writing</text>
-<text x="28" y="228" font-size="13" fill="#8b949e">blog</text>
-<text x="100" y="228" font-size="13" fill="#e6edf3">thanhtanmit.com</text>
+<text x="28" y="136" font-size="13" fill="#8b949e">role</text>
+<text x="100" y="136" font-size="13" fill="#e6edf3">full-stack engineer</text>
+<text x="28" y="158" font-size="13" fill="#8b949e">stack</text>
+<text x="100" y="158" font-size="13" fill="#e6edf3">Go, ReactJS, Kotlin</text>
+<text x="28" y="180" font-size="13" fill="#8b949e">domain</text>
+<text x="100" y="180" font-size="13" fill="#e6edf3">fintech, trading systems</text>
+<text x="28" y="202" font-size="13" fill="#8b949e">cares</text>
+<text x="100" y="202" font-size="13" fill="#e6edf3">idempotency, reconciliation</text>
+<text x="28" y="224" font-size="13" fill="#8b949e">lately</text>
+<text x="100" y="224" font-size="13" fill="#e6edf3">C++ problems, writing</text>
+<text x="28" y="246" font-size="13" fill="#8b949e">blog</text>
+<text x="100" y="246" font-size="13" fill="#e6edf3">thanhtanmit.com</text>
 <rect x="420" y="62" width="416" height="188" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="438" y="88" font-size="11" fill="#8b949e" text-anchor="start">SYMBOL</text>
 <text x="548" y="88" font-size="11" fill="#8b949e" text-anchor="end">LAST</text>
