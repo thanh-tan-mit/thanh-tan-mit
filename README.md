@@ -30,11 +30,11 @@
 <sub>The English versions of my latest posts. This list updates every morning.</sub>
 
 <!-- posts:start -->
-- [Why Claude Code Gets Requests Wrong and How to Use CLAUDE.md and Skills](https://thanhtanmit.com/en/blog/v%C3%AC-sao-claude-code-ch%C6%B0a-th%E1%BB%B1c-s%E1%BB%B1-hi%E1%BB%83u-v%C3%A0-l%C3%A0m-%C4%91%C3%BAng-y%C3%AAu-c%E1%BA%A7u-c%E1%BB%A7a-b%E1%BA%A1n-b%E1%BA%A1n-%C4%91%C3%A3-bi%E1%BA%BFt-c%C3%A1ch-s%E1%BB%AD-d%E1%BB%A5ng-claudemd-v%C3%A0-skills-ch%C6%B0a) <sub>12 Nov 2026</sub>
-- [Why Developers Choose Go for Backend Systems](https://thanhtanmit.com/en/blog/v%C3%AC-sao-golang-%C4%91%C6%B0%E1%BB%A3c-ch%E1%BB%8Dn-trong-ph%C3%A1t-tri%E1%BB%83n-h%E1%BB%87-th%E1%BB%91ng-backend) <sub>12 Nov 2026</sub>
-- [Data on 147 Million People Exposed: How Do IDS and IPS Help Detect and Stop Attacks?](https://thanhtanmit.com/en/blog/147-tri%E1%BB%87u-ng%C6%B0%E1%BB%9Di-b%E1%BB%8B-l%E1%BB%99-d%E1%BB%AF-li%E1%BB%87u-idsips-l%C3%A0-g%C3%AC-m%C3%A0-gi%C3%BAp-ph%C3%A1t-hi%E1%BB%87n-v%C3%A0-ch%E1%BA%B7n-hackers-t%E1%BA%A5n-c%C3%B4ng) <sub>11 Nov 2026</sub>
-- [A Fake Coding Test and $6.34 Billion at Risk: A Lesson from Binance](https://thanhtanmit.com/en/blog/m%E1%BB%99t-b%C3%A0i-test-tuy%E1%BB%83n-d%E1%BB%A5ng-v%C3%AC-sao-t%C3%A0i-s%E1%BA%A3n-63-t%E1%BB%B7-usd-g%E1%BA%B7p-nguy) <sub>04 Nov 2026</sub>
-- [How Do Clients and Servers Communicate? Understanding REST, gRPC, WebSocket, SSE, and Messaging](https://thanhtanmit.com/en/blog/client-v%C3%A0-server-giao-ti%E1%BA%BFp-v%E1%BB%9Bi-nhau-nh%C6%B0-th%E1%BA%BF-n%C3%A0o-hi%E1%BB%83u-rest-grpc-websocket-sse-v%C3%A0-messaging-t%E1%BB%AB-b%E1%BA%A3n-ch%E1%BA%A5t) <sub>03 Nov 2026</sub>
+- [MySQL chặn mình sửa 3 đơn hàng, nhưng lại cho sửa cả bảng](https://blog.thanhtanmit.com/blog/mysql-safe-updates-chan-nham) <sub>10 Dec 2026 (Vietnamese)</sub>
+- [Vì sao Claude Code chưa thực sự hiểu và làm đúng yêu cầu của bạn? Bạn đã biết cách sử dụng CLAUDE.md và Skills chưa?](https://blog.thanhtanmit.com/blog/v%C3%AC-sao-claude-code-ch%C6%B0a-th%E1%BB%B1c-s%E1%BB%B1-hi%E1%BB%83u-v%C3%A0-l%C3%A0m-%C4%91%C3%BAng-y%C3%AAu-c%E1%BA%A7u-c%E1%BB%A7a-b%E1%BA%A1n-b%E1%BA%A1n-%C4%91%C3%A3-bi%E1%BA%BFt-c%C3%A1ch-s%E1%BB%AD-d%E1%BB%A5ng-claudemd-v%C3%A0-skills-ch%C6%B0a) <sub>12 Nov 2026 (Vietnamese)</sub>
+- [Vì sao Golang được chọn trong phát triển hệ thống Backend?](https://blog.thanhtanmit.com/blog/v%C3%AC-sao-golang-%C4%91%C6%B0%E1%BB%A3c-ch%E1%BB%8Dn-trong-ph%C3%A1t-tri%E1%BB%83n-h%E1%BB%87-th%E1%BB%91ng-backend) <sub>12 Nov 2026 (Vietnamese)</sub>
+- [147 triệu người bị lộ dữ liệu: IDS/IPS là gì mà giúp phát hiện và chặn hackers tấn công?](https://blog.thanhtanmit.com/blog/147-tri%E1%BB%87u-ng%C6%B0%E1%BB%9Di-b%E1%BB%8B-l%E1%BB%99-d%E1%BB%AF-li%E1%BB%87u-idsips-l%C3%A0-g%C3%AC-m%C3%A0-gi%C3%BAp-ph%C3%A1t-hi%E1%BB%87n-v%C3%A0-ch%E1%BA%B7n-hackers-t%E1%BA%A5n-c%C3%B4ng) <sub>11 Nov 2026 (Vietnamese)</sub>
+- [6,3 tỷ USD bị đánh cắp vì một bài test tuyển dụng: một bài học từ Binance](https://blog.thanhtanmit.com/blog/m%E1%BB%99t-b%C3%A0i-test-tuy%E1%BB%83n-d%E1%BB%A5ng-v%C3%AC-sao-t%C3%A0i-s%E1%BA%A3n-63-t%E1%BB%B7-usd-g%E1%BA%B7p-nguy) <sub>04 Nov 2026 (Vietnamese)</sub>
 <!-- posts:end -->
 
 ### Practicing
