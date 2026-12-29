@@ -3,20 +3,16 @@
 
 Data sources (all public):
   - blog posts:      https://thanhtanmit.com/feed.xml
-  - solved problems: a local checkout of thanh-tan-mit/competitive-programming
-                     (first commit date of each <folder>/<folder>.cpp)
   - public repos:    GitHub REST API
 
 Usage:
-    python3 scripts/build_profile.py --cp-dir .cp
+    python3 scripts/build_profile.py
 Standard library only, so the workflow needs no pip install.
 """
 
-import argparse
 import json
 import os
 import re
-import subprocess
 import urllib.request
 from urllib.parse import quote, unquote
 import xml.etree.ElementTree as ET
@@ -104,23 +100,6 @@ def list_posts():
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
-
-
-def list_solved_dates(cp_dir):
-    """One date per problem. `x_optimize` folders are a second take on `x`."""
-    first_seen = {}
-    for folder in sorted(Path(cp_dir).iterdir()):
-        source = folder / f"{folder.name}.cpp"
-        if not folder.is_dir() or not source.exists():
-            continue
-        log = subprocess.run(
-            ["git", "-C", str(cp_dir), "log", "--diff-filter=A", "--format=%as", "--", folder.name],
-            capture_output=True, text=True, check=True,
-        ).stdout.split()
-        added = date.fromisoformat(log[-1]) if log else date.today()
-        problem = re.sub(r"_optimize$", "", folder.name)
-        first_seen[problem] = min(added, first_seen.get(problem, added))
-    return sorted(first_seen.values())
 
 
 def count_public_repos():
@@ -362,20 +341,12 @@ def replace_block(text, name, body):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--cp-dir", required=True, help="checkout of competitive-programming")
-    args = parser.parse_args()
-
     today = datetime.now(ICT).date()
     posts = list_posts()
-    solved = list_solved_dates(args.cp_dir)
     repos = count_public_repos()
 
     post_weekly = count_weekly([p["date"] for p in posts], today)
-    solved_weekly = count_weekly(solved, today)
     rows = [
-        {"symbol": "SOLVED", "note": "C++ problems", "last": len(solved),
-         "change": sum(solved_weekly), "weekly": solved_weekly},
         {"symbol": "POSTS", "note": "on thanhtanmit.com", "last": len(posts),
          "change": sum(post_weekly), "weekly": post_weekly},
         {"symbol": "REPOS", "note": "public on GitHub", "last": repos,
@@ -397,9 +368,8 @@ def main():
 
     text = README.read_text(encoding="utf-8")
     text = replace_block(text, "posts", render_posts(posts))
-    text = re.sub(r"badge/solved-\d+-", f"badge/solved-{len(solved)}-", text)
     README.write_text(text, encoding="utf-8")
-    print(f"solved={len(solved)} posts={len(posts)} repos={repos}")
+    print(f"posts={len(posts)} repos={repos}")
 
 
 if __name__ == "__main__":

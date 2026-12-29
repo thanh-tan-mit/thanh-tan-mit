@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/card-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/card-light.svg">
-    <img alt="Tan Huynh: full-stack engineer, Go, ReactJS and Kotlin. Watchlist of solved problems, blog posts and public repos, refreshed daily." src="./assets/card-dark.svg" width="100%">
+    <img alt="Tan Huynh: full-stack engineer, Go, ReactJS and Kotlin. Watchlist of blog posts and public repos, refreshed daily." src="./assets/card-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -36,20 +36,6 @@
 - [A Fake Coding Test and $6.34 Billion at Risk: A Lesson from Binance](https://thanhtanmit.com/en/blog/m%E1%BB%99t-b%C3%A0i-test-tuy%E1%BB%83n-d%E1%BB%A5ng-v%C3%AC-sao-t%C3%A0i-s%E1%BA%A3n-63-t%E1%BB%B7-usd-g%E1%BA%B7p-nguy) <sub>04 Nov 2026</sub>
 - [How Do Clients and Servers Communicate? Understanding REST, gRPC, WebSocket, SSE, and Messaging](https://thanhtanmit.com/en/blog/client-v%C3%A0-server-giao-ti%E1%BA%BFp-v%E1%BB%9Bi-nhau-nh%C6%B0-th%E1%BA%BF-n%C3%A0o-hi%E1%BB%83u-rest-grpc-websocket-sse-v%C3%A0-messaging-t%E1%BB%AB-b%E1%BA%A3n-ch%E1%BA%A5t) <sub>03 Nov 2026</sub>
 <!-- posts:end -->
-
-### Practicing
-
-<table>
-  <tr>
-    <td valign="top">
-      <h4><a href="https://github.com/thanh-tan-mit/competitive-programming">🧩 competitive-programming</a></h4>
-      <p>My C++ solutions to VNOJ, NTUCoder and Kattis problems. DP, greedy, DSU, number theory. The Makefile sets up and runs each solution, and CI compiles them all.</p>
-      <img alt="Solved" src="https://img.shields.io/badge/solved-11-3fb950?style=flat-square">
-      <img alt="C++17" src="https://img.shields.io/badge/-C%2B%2B17-00599C?style=flat-square&logo=cplusplus&logoColor=white">
-      <img alt="CI" src="https://github.com/thanh-tan-mit/competitive-programming/actions/workflows/ci.yml/badge.svg">
-    </td>
-  </tr>
-</table>
 
 ### GitHub
 

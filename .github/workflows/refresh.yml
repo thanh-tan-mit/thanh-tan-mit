@@ -21,17 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check out competitive-programming
-        uses: actions/checkout@v4
-        with:
-          repository: thanh-tan-mit/competitive-programming
-          path: .cp
-          fetch-depth: 0
-
       - name: Build card and README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/build_profile.py --cp-dir .cp
+        run: python3 scripts/build_profile.py
 
       - name: Commit if anything changed
         run: |
